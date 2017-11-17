@@ -44,7 +44,7 @@ The following will add a field named ```total_pollution``` to each row in the da
 optimal_policies.apply("total_pollution = sum(pollution_limit)")
 ```
 
-#### Visualizations
+#### Trade-off Analysis - Visualizations
 More interestingly, we can generate graphs and figures based upon the optimal policies directly within Python:
 ```python
 fig = scatter2d(lake_model, optimal_policies)
