@@ -6,6 +6,7 @@ https://github.com/RANDCorporation/Platypus
 
 For the examples below, we will be using NSGA-II.
 
+#### Case Generation - Optimization
 When using the model for analysis, we must tell Rhodium which parameters are the Levers that we are interested in to make our policy.  Our model is designed such that the only policy that we can effect is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
 
 ```python
