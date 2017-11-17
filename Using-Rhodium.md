@@ -34,7 +34,7 @@ By default, the model has the inputs set to the following, though we can overrid
 We do not define a default for ```pollution_limit```, since that is the policy that we are interested in analyzing.
 
 #### Parameters and Responses
-Before we can run the model that we have defined in Rhodium, we must tell Rhodium what our model is, what the inputs (```Parameter```s) and outputs (```Response```s) in our model are, and what our desired result for them is (maximizing or minimizing).  The names that we use identify the inputs and outputs as ```Parameter```s and ```Response```s to Rhodium must match each other:
+Before we can run the model that we have defined for Rhodium, we must tell Rhodium what our model is, what the inputs (```Parameter```s) and outputs (```Response```s) in our model are, and what our desired result for them is (maximizing or minimizing).  The names that we use identify the inputs and outputs as ```Parameter```s and ```Response```s to Rhodium must match each other:
 
 ```python
 # Define the model
