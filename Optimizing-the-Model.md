@@ -1,5 +1,11 @@
 Now that we have the model set up from the previous section, [Using Rhodium](using-rhodium), we are ready to use it.  
 
+Rhodium is able to use any of the algorithms that are available in the following project:
+
+https://github.com/RANDCorporation/Platypus
+
+For the examples below, we will be using NSGA-II.
+
 When using the model for analysis, we must tell Rhodium which parameters are the Levers that we are interested in to make our policy.  Our model is designed such that the only policy that we can effect is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
 
 ```python
@@ -37,6 +43,7 @@ The following will add a field named ```total_pollution``` to each row in the da
 optimal_policies.apply("total_pollution = sum(pollution_limit)")
 ```
 
+#### Visualizations
 More interestingly, we can generate graphs and figures based upon the optimal policies directly within Python:
 ```python
 fig = scatter2d(lake_model, optimal_policies)
@@ -56,3 +63,8 @@ will generate:
 Python can also generate pairwise scatter plots and parallel coordinates plots:
 ![pairs graph](https://github.com/joerybka/Rhodium/blob/master/images/pairs_graph.png)
 ![parallel graph](https://github.com/joerybka/Rhodium/blob/master/images/parallel_graph.png)
+
+For a full list of the types of graphs that Rhodium can produce, please see the documentation.
+
+### Finalizing Optimization
+As you can see, we can quickly and easily create a model, define parameters, get results, and visualize the results of the model.  Using Rhodium allows an analyst to iterate in a model quickly, easily changing inputs or algorithms 
