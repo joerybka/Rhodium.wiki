@@ -36,3 +36,19 @@ The following will add a field named ```total_pollution``` to each row in the da
 ```python
 optimal_policies.apply("total_pollution = sum(pollution_limit)")
 ```
+
+More interestingly, we can generate graphs and figures based upon the optimal policies directly within Python:
+```python
+fig = scatter2d(lake_model, optimal_policies)
+```
+will generate a graph that is similar to the following:
+
+![default scatter](https://github.com/joerybka/Rhodium/blob/master/images/default_scatter.png)
+
+We could also explicitly set that we want the reliability data point to colorize the plot, instead of using inertia:
+```python
+fig = scatter2d(lake_model, optimal_policies, c="reliability")
+```
+will generate:
+
+![reliability scatter](https://github.com/joerybka/Rhodium/blob/master/images/reliability_scatter.png)
