@@ -1,0 +1,38 @@
+Now that we have the model set up from the previous section, [Using Rhodium](using-rhodium), we are ready to use it.  
+
+When using the model for analysis, we must tell Rhodium which parameters are the Levers that we are interested in to make our policy.  Our model is designed such that the only policy that we can effect is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
+
+```python
+lake_model.levers = [RealLever("pollution_limit", 0.0, 0.1, length=100)]
+```
+
+The reason that this is called a "```RealLever```" is that it is passing in a set of numbers derived from the set of real numbers between 0.0 and 0.1.  If we wanted to pass in an integer between 0 and 5 we would use an ```IntegerLever``` or if we had a list of categories to pass to the model, we would use a ```CategoricalLever```.
+
+Next, we use the ```optimize``` function to run the model to try to find optimal policies using the NSGA-II algorithm:
+
+```python
+optimal_policies = optimize(lake_model, "NSGAII", 1000)
+```
+
+The above statement will run the NSGA-II algorithm over the model 1000 times in an attempt to find an optimal solution for the inputs and outputs.  It will return all of the optimal policies that it can find for the model, minimizing and maximizing ```Response``` outputs as set during the definition of the Rhodium model.  The optimization algorithm iteratively adjusts the Levers that are defined, looking for optimal policies.  If there is more than one ```Response``` is defined, then there will typically be many Pareto optimal combinations.  None of these optimal policies is better or worse than another optimal policy; they represent a trade-off between the outputs that we defined, performing well in some outputs while performing worse in others.  
+
+A sample row from the data set returned by the optimize function is:
+
+| pollution_limit | max_P | utility | inertia | reliability |
+| - | - | - | - | - |
+| [0.02, 0.099, 0.05, ... ]  {array contains 100 values} | 0.2648 | 0.3283 | 0.7979 | 0.997 |
+
+Now that we have a data set that contains the optimal policies (```optimal_policies```) we can run other operations using dot notation to explore the policies that Rhodium found.  Some examples are:
+
+```python
+# finds the policy with the highest reliability
+optimal_policies.find_max("reliability")
+
+# finds the policies whose utility is greater than 0.5
+optimal_policies.find("utility > 0.5")
+```
+
+The following will add a field named ```total_pollution``` to each row in the data that sums all pollution released into the lake in the 100-year period evaluated by the model:
+```python
+optimal_policies.apply("total_pollution = sum(pollution_limit)")
+```
