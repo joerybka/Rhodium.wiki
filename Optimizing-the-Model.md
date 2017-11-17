@@ -67,4 +67,4 @@ Python can also generate pairwise scatter plots and parallel coordinates plots:
 For a full list of the types of graphs that Rhodium can produce, please see the documentation.
 
 ### Finalizing Optimization
-As you can see, we can quickly and easily create a model, define parameters, get results, and visualize the results of the model.  Using Rhodium allows an analyst to iterate in a model quickly, easily changing inputs or algorithms 
+As you can see, we can quickly and easily create a model, define parameters, get results, and visualize those results.  Using Rhodium allows an analyst to iterate over a model quickly, easily tweaking inputs or algorithms and iterating again.  
