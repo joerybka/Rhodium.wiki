@@ -52,3 +52,7 @@ fig = scatter2d(lake_model, optimal_policies, c="reliability")
 will generate:
 
 ![reliability scatter](https://github.com/joerybka/Rhodium/blob/master/images/reliability_scatter.png)
+
+Python can also generate pairwise scatter plots and parallel coordinates plots:
+![pairs graph](https://github.com/joerybka/Rhodium/blob/master/images/pairs_graph.png)
+![parallel graph](https://github.com/joerybka/Rhodium/blob/master/images/parallel_graph.png)
