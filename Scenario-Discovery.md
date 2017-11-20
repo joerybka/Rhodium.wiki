@@ -1,1 +1,1 @@
-# Scenario
+In the previous section [Optimizing the Model](optimizing-the-model), we used the model that we defined in 
