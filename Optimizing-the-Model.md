@@ -21,7 +21,7 @@ Next, we use the ```optimize``` function to run the model to try to find optimal
 optimal_policies = optimize(lake_model, "NSGAII", 1000)
 ```
 
-The above statement will run the NSGA-II algorithm over the model 1000 times in an attempt to find an optimal solution for the inputs and outputs.  It will return all of the optimal policies that it can find for the model, minimizing and maximizing ```Response``` outputs as set during the definition of the Rhodium model.  The optimization algorithm iteratively adjusts the Levers that are defined, looking for optimal policies.  If there is more than one ```Response``` is defined, then there will typically be many Pareto optimal combinations.  None of these optimal policies is better or worse than another optimal policy; they represent a trade-off between the outputs that we defined, performing well in some outputs while performing worse in others.  
+The above statement will run the NSGA-II algorithm over the model 1000 times in an attempt to find an optimal solution for the inputs and outputs.  It will return all of the optimal policies that it can find for the model, minimizing and maximizing ```Response``` outputs as set during the definition of the Rhodium model.  The optimization algorithm iteratively adjusts the Levers that are defined, looking for optimal policies.  If more than one ```Response``` is defined, then there will typically be many Pareto optimal combinations.  None of these optimal policies is better or worse than another optimal policy; they represent a trade-off between the outputs that we defined, performing well in some outputs while performing worse in others.  
 
 A sample row from the data set returned by the optimize function is:
 
@@ -32,10 +32,10 @@ A sample row from the data set returned by the optimize function is:
 Now that we have a data set that contains the optimal policies (```optimal_policies```) we can run other operations using dot notation to explore the policies that Rhodium found.  Some examples are:
 
 ```python
-# finds the policy with the highest reliability
+# selects the policy in the dataset with the highest reliability
 optimal_policies.find_max("reliability")
 
-# finds the policies whose utility is greater than 0.5
+# selects the policies in the dataset whose utility is greater than 0.5
 optimal_policies.find("utility > 0.5")
 ```
 
