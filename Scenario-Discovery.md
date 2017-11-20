@@ -79,7 +79,8 @@ The statement above loops over each state, tests to see if the ```reliability```
 1. ```uncertainty_results```, a structure which contains the input and output values for each SOW we evaluated.
 2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty.
 
-The method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
+#### PRIM
+One method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
 
 In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have, their classification, and which inputs we want to analyze:
 ```python
@@ -103,3 +104,14 @@ Having coverage and density both at 100% is the ideal case.
 
 The color of the points on the graph are shaded by the number of inputs (dimensions) that were restricted.
 
+#### CART
+An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can for disjoint partitions of the database.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
+
+NOTE: This method requires that the computer on which you are running your analysis has [GraphViz](http://www.graphviz.org/) installed.
+
+Similar to PRIM, we will identify the results, classifications, and inputs that we are interested in analyzing to CART, and then tell it to generate the graph:
+```python
+c = Cart(uncertainty_results, result_classification, include=["b", "q", "mean", "stdev", "delta"])
+c.show_tree()
+```
+![cart graph](https://github.com/joerybka/Rhodium/blob/master/images/cart_graph.png)
