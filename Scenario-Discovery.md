@@ -30,8 +30,34 @@ multi_lever_policy = {
 ```
 
 #### Uncertainties
-It would be possible to evaluate the model with a fixed policy, as defined above, with the following statement:
+It s possible to evaluate the model with a fixed policy, as defined above, with the following statement:
 ```python
 fixed_result = evaluate(lake_model, fixed_policy)
 ```
-The results of this are, however, uninteresting, since we 
+The results of this are, however, uninteresting, since we have only run one scenario with known inputs.  Rhodium allows us to tell it which inputs in our model are uncertain, and gives us methods to generate SOWs to evaluate.
+
+In our example, we are going to define our uncertainties as uniform, however normal, log-normal, and others are possible.  To do this, we will use dot notation to set the ```lake_model.uncertainties``` property, annotating which ```Parameter```s are uncertain, and what their range is:
+
+```python
+lake_model.uncertainties = [
+  UniformUncertainty("b", 0.1, 0.45),
+  UniformUncertainty("q", 2.0, 4.5),
+  UniformUncertainty("mean", 0.01, 0.05),
+  UniformUncertainty("stdev", 0.001, 0.005),
+  UniformUncertainty("delta", 0.93, 0.99)
+]
+```
+
+Using these uncertainties, we can tell Rhodium to construct many possible SOWs, each representing some combination of the untertainty ```Parameter```s.  The following line will generate 1000 SOWs using Latin Hypercube Sampling:
+
+```python
+SOWs = sample_lhs(lake_model, 1000)
+```
+
+To evaluate the results for each of these SOWs, we can run the following line:
+```python
+merged_states = update(SOWs, fixed_policy)
+uncertainty_results = evaluate(lake_model, merged_states)
+```
+
+The ```update``` function merges each of the SOWs with the fixed policy that we defined setting the ```pollution_limit``` to 0.02 per year. Each of those states is then run through the model with the ```evaluate``` function.
