@@ -104,6 +104,24 @@ Having coverage and density both at 100% is the ideal case.
 
 The color of the points on the graph are shaded by the number of inputs (dimensions) that were restricted.
 
+We can print text information for different trajectories on the graph, by first selecting the trajectory in the box, and then telling Python to print the box:
+```python
+box.select(1)
+print(box)
+```
+```
+Box 3 [Peeling Trajectory 1]
+    Stats
+        Coverage: 0.214286
+        Density:  0.258727
+        Mass:     0.487000
+        Res Dim:  1.000000
+        Mean:     0.258727
+    Limits
+                min       max  qp values
+        b  0.109166  0.449829   0.265963
+```
+
 #### CART
 An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can for disjoint partitions of the database.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
 
@@ -115,3 +133,5 @@ c = Cart(uncertainty_results, result_classification, include=["b", "q", "mean", 
 c.show_tree()
 ```
 ![cart graph](https://github.com/joerybka/Rhodium/blob/master/images/cart_graph.png)
+
+The figure above shows each recursive partition identified by CART, color-coded by its classification.  
