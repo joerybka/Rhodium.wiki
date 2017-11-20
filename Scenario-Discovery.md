@@ -86,7 +86,7 @@ In order to create the visualizations that we want, we need to tell our implemen
 p = Prim(uncertainty_results, result_classification, include=["b", "q", "mean", "stdev", "delta"], coi="Reliable")
 ```
 
-Due to the fact that our classification was categorical, or text-based, we also had to identify our cases of interest (coi) so that ```Prim``` would be able to only evaluate those states.
+Due to the fact that our classification was categorical, or text-based, we also had to identify our cases of interest (coi) so that ```Prim``` can properly calculate the density (defined below).
 
 To find and display our first box, we can run the following code to generate a peeling trajectory graph:
 ```python
@@ -94,3 +94,12 @@ box = p.find_box()
 figure = box.show_tradeoff()
 ```
 ![peeling 1](https://github.com/joerybka/Rhodium/blob/master/images/peeling_graph1.png)
+
+The figure displays a graph with two numeric metrics, coverage and density:
+* Coverage - the percentage of cases of interest contained within the box
+* Density - the percentage of cases within the box that are of interest
+
+Having coverage and density both at 100% is the ideal case.
+
+The color of the points on the graph are shaded by the number of inputs (dimensions) that were restricted.
+
