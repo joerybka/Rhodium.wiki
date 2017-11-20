@@ -18,3 +18,14 @@ fixed_policy = { pollution_limit: [0.02] * 100 }
 ```
 
 In Python, the statement ```[0.02] * 100``` creates a 100-element array, where each element contains the value 0.02, exactly the same as the more verbose syntax in the previous block.
+
+If we had more levers in our model, we would create a dictionary with one key-value pair for each, named exactly the same as the ```Parameter```s and ```XLever```s that we defined in the model, like so:
+
+```python
+multi_lever_policy = {
+  lever1: [1, 2, 3, ...],
+  lever2: "Some Category",
+  lever3: 10
+}
+```
+
