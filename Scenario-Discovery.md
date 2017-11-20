@@ -67,6 +67,8 @@ The ```update``` function appends the fixed policy that we defined setting the `
 [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.0... | 0.371963 | 2.463242 | 0.035136 | 0.004883 | 0.955279 | 0.197899 | 0.177044 | 1.0 | 1.0000 |
 [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.0... | 0.170638 | 2.676704 | 0.036824 | 0.001905 | 0.964613 | 6.149084 | 0.219912 | 1.0 | 0.0900 |
 
+The pollution limit is static, with the inputs varying based upon the ranges we gave them in the ```UniformUncertainty```, affecting the outputs, and consequently the reliability, of the model.
+
 Now that we have evaluated each of the states against the model, and have our results, we can create an array using ```uncertainty_results.apply``` to identify which states contain a reliable result, and which do not.  Due to the way that the tool we are going to use to visualize these results works, we are going to create a new array of values, instead of updating ```uncertainty_results``` directly:
 
 ```python
