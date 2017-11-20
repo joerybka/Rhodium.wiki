@@ -104,7 +104,7 @@ Having coverage and density both at 100% is the ideal case.
 
 The color of the points on the graph are shaded by the number of inputs (dimensions) that were restricted.
 
-We can print text information for different trajectories on the graph, by first selecting the trajectory in the box, and then telling Python to print the box:
+We can print text information for different trajectories on the graph, by first selecting the trajectory in the box using dot notation, and then telling Python to print the box:
 ```python
 box.select(1)
 print(box)
@@ -134,4 +134,28 @@ c.show_tree()
 ```
 ![cart graph](https://github.com/joerybka/Rhodium/blob/master/images/cart_graph.png)
 
-The figure above shows each recursive partition identified by CART, color-coded by its classification.  
+The figure above shows each recursive partition identified by CART, color-coded by its classification.  We can also generate text-based information, as we can in PRIM, by telling CART to print the tree with dot notation:
+```python
+c.print_tree(coi="Reliable")
+```
+```
+Node 6: Reliable
+    Density: 80.44%
+    Coverage: 93.03%
+    Rule: b > 0.212001
+Node 8: Reliable
+    Density: 88.24%
+    Coverage: 89.29%
+    Rule: b > 0.212001 and
+          q > 2.313010
+Node 9: Reliable
+    Density: 68.39%
+    Coverage: 20.24%
+    Rule: 0.212001 <= b <= 0.280870 and
+          q > 2.313010
+...
+```
+Above, we also added a filter that we only wanted to see cases of interest (SOWs) where the outcome was considered reliable.  
+
+#### Conclusion
+In this section, we walked through how to add and analyze uncertainties in our model.  We added uncertainty ranges to our model, created states within those uncertainty ranges (states of the world or SOWs), evaluated each state, and then analyzed the results with both PRIM and CART.  
