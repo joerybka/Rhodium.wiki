@@ -54,10 +54,27 @@ Using these uncertainties, we can tell Rhodium to construct many possible SOWs, 
 SOWs = sample_lhs(lake_model, 1000)
 ```
 
-To evaluate the results for each of these SOWs, we can run the following line:
+To evaluate the results for each of these SOWs, we can run the following lines:
 ```python
 merged_states = update(SOWs, fixed_policy)
 uncertainty_results = evaluate(lake_model, merged_states)
 ```
 
-The ```update``` function merges each of the SOWs with the fixed policy that we defined setting the ```pollution_limit``` to 0.02 per year. Each of those states is then run through the model with the ```evaluate``` function.
+The ```update``` function appends the fixed policy that we defined setting the ```pollution_limit``` to 0.02 per year to each of the SOWs. Each of those states is then run through the model with the ```evaluate``` function.  This results in a data set similar to the following:
+
+| pollution_limit | b | q | mean | stdev | delta | max_P | utility | inertia | reliability |
+| - | - | - | - | - | - | - | - | - | - |
+[0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.0... | 0.371963 | 2.463242 | 0.035136 | 0.004883 | 0.955279 | 0.197899 | 0.177044 | 1.0 | 1.0000 |
+[0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.0... | 0.170638 | 2.676704 | 0.036824 | 0.001905 | 0.964613 | 6.149084 | 0.219912 | 1.0 | 0.0900 |
+
+Now that we have evaluated each of the states against the model, and have our results, we can create an array using ```uncertainty_results.apply``` to identify which states contain a reliable result, and which do not.  Due to the way that the tool we are going to use to visualize these results works, we are going to create a new array of values, instead of updating ```uncertainty_results``` directly:
+
+```python
+result_classification = uncertainty_results.apply("'Reliable' if reliability > 0.9 else 'Unreliable'")
+```
+
+The statement above loops over each state, tests to see if the ```reliability``` ```Response``` is greater than 0.9 and evaluates it as "Reliable" if it is above the threshold, and "Unreliable" if it is not.  We will then have two data sets:
+1. ```uncertainty_results```, a structure which contains the input and output values for each SOW we evaluated.
+2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty.
+
+The method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  In order to 
