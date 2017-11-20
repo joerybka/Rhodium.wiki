@@ -53,7 +53,9 @@ will generate a graph that is similar to the following:
 
 ![default scatter](https://github.com/joerybka/Rhodium/blob/master/images/default_scatter.png)
 
-We could also explicitly set that we want the reliability data point to colorize the plot, instead of using inertia:
+Rhodium contains functions that allow you to quickly generate different kinds of graphs and tweak the data points that are shown on the graphs to allow for rapid iteration and information interpretation from the data that it produces.
+
+For example, could explicitly set that we want the reliability data point to colorize the plot, instead of using inertia:
 ```python
 fig = scatter2d(lake_model, optimal_policies, c="reliability")
 ```
@@ -61,7 +63,7 @@ will generate:
 
 ![reliability scatter](https://github.com/joerybka/Rhodium/blob/master/images/reliability_scatter.png)
 
-Python can also generate pairwise scatter plots and parallel coordinates plots:
+We can also generate pairwise scatter plots and parallel coordinates plots, using custom-defined colorizers (```Brush```es) to easily distinguish the distribution of the data:
 ![pairs graph](https://github.com/joerybka/Rhodium/blob/master/images/pairs_graph.png)
 ![parallel graph](https://github.com/joerybka/Rhodium/blob/master/images/parallel_graph.png)
 
