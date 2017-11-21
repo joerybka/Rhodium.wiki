@@ -96,11 +96,9 @@ figure = box.show_tradeoff()
 ```
 ![peeling 1](https://github.com/joerybka/Rhodium/blob/master/images/peeling_graph1.png)
 
-The figure displays a graph with two numeric metrics, coverage and density:
-* Coverage - the percentage of cases of interest contained within the box, that is, those whose states of the world fall within the more constrained uncertainty range
+The figure displays a graph with two numeric metrics, coverage and density, with both being 100% the ideal case:
+* Coverage - the percentage of cases of interest contained within the box, that is, those whose states of the world fall within the more restricted uncertainty range
 * Density - the percentage of cases within the box that are of interest, in this case, those states of the world whose reliability is greater than 0.90
-
-Having coverage and density both at 100% is the ideal case.
 
 The color of the points on the graph are shaded by the number of inputs (dimensions) that were restricted.
 
