@@ -1,6 +1,8 @@
 The following is the full code for Scenario Discovery (includes Using Rhodium):
 
 ```python
+from rhodium import *
+
 # Define the model
 lake_model = Model(lake_problem)
 
