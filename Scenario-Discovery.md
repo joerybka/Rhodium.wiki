@@ -30,7 +30,7 @@ multi_static_policy = {
 ```
 
 #### Uncertainties
-It s possible to evaluate the model with a fixed policy, as defined above, with the following statement:
+It is possible to evaluate the model with a fixed policy, as defined above, with the following statement:
 ```python
 fixed_result = evaluate(lake_model, fixed_policy)
 ```
@@ -87,7 +87,7 @@ In order to create the visualizations that we want, we need to tell our implemen
 p = Prim(uncertainty_results, result_classification, include=["b", "q", "mean", "stdev", "delta"], coi="Reliable")
 ```
 
-Due to the fact that our classification was categorical, or text-based, we also had to identify our cases of interest (coi) so that ```Prim``` can properly calculate the density (defined below).
+Due to the fact that our classification was categorical, or text-based, we also had to identify our cases of interest (```coi```) so that ```Prim``` can properly calculate the density (defined below).
 
 To find and display our first box, we can run the following code to generate a peeling trajectory graph:
 ```python
@@ -121,7 +121,7 @@ Box 3 [Peeling Trajectory 1]
 ```
 
 #### Trade-off Analysis - CART
-An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can for disjoint partitions of the database.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
+An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can form disjoint partitions of the dataset.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
 
 NOTE: This method requires that the computer on which you are running your analysis has [GraphViz](http://www.graphviz.org/) installed.
 
@@ -153,7 +153,7 @@ Node 9: Reliable
           q > 2.313010
 ...
 ```
-Above, we also added a filter that we only wanted to see cases of interest (SOWs) where the outcome was considered reliable.  
+Above, we also added a filter to select cases of interest (SOWs) where the outcome was considered "Reliable".  
 
 ### Code
 Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in Using Rhodium, to generate this analysis.
