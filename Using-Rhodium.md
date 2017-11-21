@@ -2,13 +2,13 @@ The document below details how to use Rhodium to implement RDM methodologies.  Y
 
 ## Decision Structuring
 
-Before we start using Rhodium, we must construct a model for the policy that we are trying to evaluate.  We may define this model in any computer language with which Python can interface; these include C, FORTRAN, R, Stata, and Python itself.  We will then annotate the inputs and outputs of this model in Python, and use Rhodium to perform the RDM methodologies against it.
+Before we start using Rhodium, we must construct a model for the policy that we are trying to evaluate.  We may define this model in any computer language with which Python can interface; these include C, FORTRAN, R, Stata, and Python itself.  Further pages will show how we then annotate the inputs and outputs of this model in Python, and use Rhodium to perform the RDM methodologies against it.
 
-For the examples below, we will use the Lake Problem, please click the following link for more information on the Lake Problem:
+For the examples in this wiki, we will use the Lake Problem, please click the following link for more information on the Lake Problem:
 
 https://github.com/OpenMORDM/OpenMORDM/wiki/Defining%20a%20Model#the-model
 
-For the remainder of this document, we will assume that we have created a model in Python named ```lake_problem``` ([source](model-function)) with the following inputs and outputs:
+For the remainder of this wiki, we will assume that we have created a model in Python named ```lake_problem``` ([source](model-function)) with the following inputs and outputs:
 
 #### Inputs
 * ```pollution_limit``` - Lever for applying the policy that we want to test
@@ -30,8 +30,6 @@ By default, the model has the inputs set to the following, though we can overrid
 * ```utility``` - economic benefit from polluting lake
 * ```inertia``` - how quickly the pollution policy can change year to year
 * ```reliability``` - probability that lake becomes irreversibly polluted
-
-We do not define a default for ```pollution_limit```, since that is the policy that we are interested in analyzing.
 
 #### Parameters and Responses
 Before we can run the model that we have defined for Rhodium, we must tell Rhodium what our model is, what the inputs (```Parameter```s) and outputs (```Response```s) in our model are, and what our desired result for them is (maximizing or minimizing).  The names that we use identify the inputs and outputs as ```Parameter```s and ```Response```s to Rhodium must match each other:
@@ -71,7 +69,6 @@ In order to set the parameters and responses properties of our model, we used wh
 http://www.ling.helsinki.fi/kit/2009s/clt230/RUR-PLE/html/en/inter/30-dot.htm
 
 For the moment, it is only important to understand that we can tell Rhodium about the ```lake_model``` by referring to properties it has through dot notation, e.g. ```lake_model.parameters```.
-
 
 #### Constraints
 Optionally, we can define a constraint that will tell Rhodium to only consider outputs that meet a certain threshold, like so:
