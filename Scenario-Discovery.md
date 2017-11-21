@@ -155,5 +155,8 @@ Node 9: Reliable
 ```
 Above, we also added a filter that we only wanted to see cases of interest (SOWs) where the outcome was considered reliable.  
 
+#### Code
+Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in Using Rhodium, to generate this analysis.
+
 #### Conclusion
 In this section, we walked through how to add and analyze uncertainties in our model.  We added uncertainty ranges to our model, created states within those uncertainty ranges (states of the world or SOWs), evaluated each state, and then analyzed the results with both PRIM and CART.  Both PRIM and CART allow us to visually analyze our results immediately upon creation, and have interfaces to dive into and understand our results.
