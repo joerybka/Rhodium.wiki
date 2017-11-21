@@ -1,6 +1,6 @@
-In the previous section [Optimizing the Model](optimizing-the-model), we used the model that we defined in [Using Rhodium](using-rhodium) to search for optimal policies that had a high-probably of desired results.  
+In this section, we will use the model that we defined in [Using Rhodium](using-rhodium).
 
-Scenario Discovery is different in that we will define a policy that we want to test, identify factors in our model that are uncertain as to their value, generate different States of the World (SOWs) for these uncertainties, and then evaluate our model against these states.
+In Scenario Discovery, we will define a policy that we want to test, identify factors in our model that are uncertain as to their value, generate different States of the World (SOWs) for these uncertainties, and then evaluate our model against these states.
 
 #### Defining Policy
 Defining a policy is as simple as creating a dataset of values for our model to reference.  In our example, we will define a policy where we allow a yearly pollution level of 0.02:
@@ -155,8 +155,8 @@ Node 9: Reliable
 ```
 Above, we also added a filter that we only wanted to see cases of interest (SOWs) where the outcome was considered reliable.  
 
-#### Code
+### Code
 Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in Using Rhodium, to generate this analysis.
 
-#### Conclusion
+### Finalizing Discovery
 In this section, we walked through how to add and analyze uncertainties in our model.  We added uncertainty ranges to our model, created states within those uncertainty ranges (states of the world or SOWs), evaluated each state, and then analyzed the results with both PRIM and CART.  Both PRIM and CART allow us to visually analyze our results immediately upon creation, and have interfaces to dive into and understand our results.
