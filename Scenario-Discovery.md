@@ -79,7 +79,7 @@ The statement above loops over each state, tests to see if the ```reliability```
 1. ```uncertainty_results```, a structure which contains the input and output values for each SOW we evaluated.
 2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty.
 
-#### PRIM
+#### Trade-off Analysis - PRIM
 One method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
 
 In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have, their classification, and which inputs we want to analyze:
@@ -120,7 +120,7 @@ Box 3 [Peeling Trajectory 1]
         b  0.109166  0.449829   0.265963
 ```
 
-#### CART
+#### Trade-off Analysis - CART
 An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can for disjoint partitions of the database.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
 
 NOTE: This method requires that the computer on which you are running your analysis has [GraphViz](http://www.graphviz.org/) installed.
