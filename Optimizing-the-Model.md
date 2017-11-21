@@ -1,6 +1,6 @@
-Now that we have the model set up from the previous section, [Using Rhodium](using-rhodium), we are ready to use it.  
+This page assumes that you have read [Using Rhodium](using-rhodium).  
 
-Rhodium is able to use any of the algorithms that are available in the following project:
+Rhodium is able to use any of the optimization algorithms that are available in the following project:
 
 https://github.com/RANDCorporation/Platypus
 
