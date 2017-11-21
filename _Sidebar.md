@@ -1,4 +1,4 @@
-##### Define Problem
+##### Decision Structuring
 * [Using Rhodium](using-rhodium)
 
 ##### Case Generation/Trade-off Analysis
