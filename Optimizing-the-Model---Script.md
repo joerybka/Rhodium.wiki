@@ -1,6 +1,8 @@
 Full code to regenerate Optimizing the Model (includes Using Rhodium):
 
 ```python
+from rhodium import *
+
 # Define the model
 lake_model = Model(lake_problem)
 
