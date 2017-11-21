@@ -6,7 +6,7 @@ https://github.com/RANDCorporation/Platypus
 
 For the examples below, we will be using NSGA-II.
 
-#### Case Generation - Optimization
+#### Defining Levers
 When using the model for analysis, we must tell Rhodium which parameters are the Levers that we are interested in to make our policy.  Our model is designed such that the only policy that we can affect is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
 
 ```python
@@ -15,6 +15,7 @@ lake_model.levers = [RealLever("pollution_limit", 0.0, 0.1, length=100)]
 
 The reason that this is called a "```RealLever```" is that it is passing in a set of numbers derived from the set of real numbers between 0.0 and 0.1.  If we wanted to pass in an integer between 0 and 5 we would use an ```IntegerLever``` or if we had a list of categories to pass to the model, we would use a ```CategoricalLever```.
 
+#### Optimization
 Next, we use the ```optimize``` function to run the model to try to find optimal policies using the NSGA-II algorithm:
 
 ```python
