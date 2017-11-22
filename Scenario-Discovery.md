@@ -1,4 +1,4 @@
-In this section, we will use the model that we defined in [Using Rhodium](using-rhodium).
+In this section, we will use the model that we defined in [Setting Up Rhodium](using-rhodium).
 
 In Scenario Discovery, we will define a policy that we want to test, identify factors in our model that are uncertain as to their value, generate different States of the World (SOWs) for these uncertainties, and then evaluate our model against these states.
 
@@ -156,7 +156,7 @@ Node 9: Reliable
 Above, we also added a filter to select cases of interest (SOWs) where the outcome was considered "Reliable".  
 
 ### Code
-Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in Using Rhodium, to generate this analysis.
+Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in [Setting Up Rhodium](using-rhodium), to generate this analysis.
 
 ### Finalizing Discovery
 In this section, we walked through how to add and analyze uncertainties in our model.  We added uncertainty ranges to our model, created states within those uncertainty ranges (states of the world or SOWs), evaluated each state, and then analyzed the results with both PRIM and CART.  Both PRIM and CART allow us to visually analyze our results immediately upon creation, and have interfaces to dive into and understand our results.
