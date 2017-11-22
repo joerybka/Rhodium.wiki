@@ -1,4 +1,4 @@
-This page assumes that you have read [Using Rhodium](using-rhodium).  
+This page assumes that you have read [Setting Up Rhodium](using-rhodium).  
 
 Rhodium is able to use any of the optimization algorithms that are available in the following project:
 
@@ -71,7 +71,7 @@ We can also generate pairwise scatter plots and parallel coordinates plots, usin
 For a full list of the types of graphs that Rhodium can produce, please see the documentation.
 
 ### Code
-Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation. [This link](optimizing-the-model---script) will take you to a page that contains all of the code we wrote, including the preparatory code in Using Rhodium, to generate this analysis.
+Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation. [This link](optimizing-the-model---script) will take you to a page that contains all of the code we wrote, including the preparatory code in [Setting Up Rhodium](using-rhodium), to generate this analysis.
 
 ### Finalizing Optimization
 As you can see, we can quickly and easily create a model, define parameters, get results, and visualize those results.  Rhodium allows an analyst to iterate over a model quickly, easily tweaking inputs or algorithms and iterating again.  
