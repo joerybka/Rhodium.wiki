@@ -1,5 +1,5 @@
 ##### Decision Structuring
-* [Using Rhodium](using-rhodium)
+* [Setting Up Rhodium](using-rhodium)
 
 ##### Case Generation/Trade-off Analysis
 * [Optimizing the Model](optimizing-the-model)
