@@ -1,4 +1,4 @@
-This page assumes that you have read [Setting Up Rhodium](using-rhodium).  
+This page assumes that you have read [Setting Up Rhodium](setting-up-rhodium).  
 
 Rhodium is able to use any of the optimization algorithms that are available in the following project:
 
@@ -69,6 +69,25 @@ We can also generate pairwise scatter plots and parallel coordinates plots, usin
 ![parallel graph](https://github.com/joerybka/Rhodium/blob/master/images/parallel_graph.png)
 
 For a full list of the types of graphs that Rhodium can produce, please see the documentation.
+
+### Iterating
+A major power of Rhodium is that it allows us to iterate quickly through different configurations for our model.  If, for instance, we wanted to know the outcome of expanding the value range for the ```Lever```s, we need only to redefine the lever, and rerun the optimization:
+
+```python
+# redefine the lever
+lake_model.levers = [RealLever("pollution_limit", 0.0, 0.2, length=100)]
+
+# run the optimization algorithm
+optimal_policies_0_2 = optimize(lake_model, "NSGAII", 1000)
+
+# generate the figure
+fig = scatter2d(lake_model, optimal_policies_0_2, c="reliability")
+```
+![0.2 lever figure](https://github.com/joerybka/Rhodium/blob/master/images/figure_0.2_lever.png)
+
+We can see a precipitous drop-off in reliability of the model when the pollution limit is allowed to vary more widely.
+
+This flexibility will allow us to test questions about the model rapidly and iterate in order to refine either our algorithm or our decision making based upon the algorithm.
 
 ### Code
 Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation. [This link](optimizing-the-model---script) will take you to a page that contains all of the code we wrote, including the preparatory code in [Setting Up Rhodium](using-rhodium), to generate this analysis.
