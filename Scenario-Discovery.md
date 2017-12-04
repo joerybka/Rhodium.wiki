@@ -193,7 +193,7 @@ fig = box.show_tradeoff()
 ```
 ![figure decreasing policy](https://github.com/joerybka/Rhodium/blob/master/images/figure_decreasing_policy.png)
 
-The above generates a new policy that, instead of being fixed (like in ```fixed_policy```), decreases the limit  on pollution over the 100-year time period from 0.02 to 0.0 (```decreasing_policy```).  We then use the same techniques and code as before to evaluate this new policy against the SOWs that we generated for the first iteration.  We can perform this process for any of the differing variables that we have defined, inputs, outputs, states of the world, policies, etc.  
+The above generates a new policy that, instead of being fixed (like in ```fixed_policy```), decreases the limit  on pollution over the 100-year time period from 0.02 to 0.0 (```decreasing_policy```).  We then use the same techniques and code as before to evaluate this new policy against the SOWs that we generated for the first iteration.  We can perform this process for any of the differing variables that we have defined, inputs, outputs, states of the world, policies, etc.
 
 We can use Rhodium in this way to generate multiple analyses, changing individual or multiple components as we go, in a reliable and interpretable way.
 
