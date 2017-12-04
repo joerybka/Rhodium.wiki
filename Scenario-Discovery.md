@@ -48,6 +48,8 @@ lake_model.uncertainties = [
 ]
 ```
 
+Above, we defined 5 uncertain ```Parameter```s in the model (```b```, ```q```, ```mean```, ```stdev```, and ```delta```) telling Rhodium the minimum value and the maximum value for the uncertainty; for ```b```, the minimum is ```0.1``` and the maximum is ```0.45```.
+
 Using these uncertainties, we can tell Rhodium to construct many possible SOWs, each representing some combination of the uncertainty ```Parameter```s.  The following line will generate 1000 SOWs using Latin Hypercube Sampling:
 
 ```python
@@ -82,7 +84,7 @@ The statement above loops over each state, tests to see if the ```reliability```
 #### Trade-off Analysis - PRIM
 One method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
 
-In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have, their classification, and which inputs we want to analyze:
+In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have (```uncertainty_results```), their classification (```result_classification```), and which inputs we want to analyze (```b```, ```q```, ```mean```, ```stdev```, and ```delta```):
 ```python
 p = Prim(uncertainty_results, result_classification, include=["b", "q", "mean", "stdev", "delta"], coi="Reliable")
 ```
