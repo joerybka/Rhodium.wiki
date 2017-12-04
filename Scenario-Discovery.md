@@ -157,6 +157,46 @@ Node 9: Reliable
 ```
 Above, we also added a filter to select cases of interest (SOWs) where the outcome was considered "Reliable".  
 
+### Iterating
+We can use the techniques above to tweak our inputs and policies to iterate through different configurations to explore how they affect the model.  
+
+The code below will generate a dataset that contains an array of numbers that linearly progress from 0.2 to 0.0 over 100 data points.  This will simulate a policy that allows a 0.2 pollution release in the first year, and then incrementally requires that those affected by the policy become pollution-free by the end of the 100-year period.  The full code for this is below, it uses constructs that may or may not be familiar to you, feel free to skip reading it in detail:
+
+```python
+# define function that will return linearly decreasing values from 0.02 to 0.0 over a 100-period (year 0 to year 99)
+def pollution(year): return (-0.02 * year / 99) + 0.02
+
+# generate a 100-element array with numbers decreasing linearly from 0.2 to 0.0
+decreasing_numbers = []
+for i in range(0, 100):
+    decreasing_numbers.append(pollution(i))
+
+# create a dictionary
+decreasing_policy = {
+    "pollution_limit": decreasing_numbers
+}
+
+## Use the same techniques as in iteration 1
+# use our current SOWs for a better comparison (we could also generate new ones)
+merged_decreasing_policy_SOWs = update(SOWs, decreasing_policy)
+
+# evaluate the decreasing policy
+decreasing_policy_results = evaluate(lake_model, merged_decreasing_policy_SOWs)
+
+# classify the policy for graphing
+decreasing_policy_classification = decreasing_policy_results.apply("'Reliable' if reliability > 0.9 else 'Unreliable'")
+
+# generate the PRIM figure
+p = Prim(decreasing_policy_results, decreasing_policy_classification, include=["b", "q", "mean", "stdev", "delta"], coi="Reliable")
+box = p.find_box()
+fig = box.show_tradeoff()
+```
+![figure decreasing policy](https://github.com/joerybka/Rhodium/blob/master/images/figure_decreasing_policy.png)
+
+The above generates a new policy that, instead of being fixed (like in ```fixed_policy```), decreases the limit  on pollution over the 100-year time period from 0.02 to 0.0 (```decreasing_policy```).  We then use the same techniques and code as before to evaluate this new policy against the SOWs that we generated for the first iteration.  We can perform this process for any of the differing variables that we have defined, inputs, outputs, states of the world, policies, etc.  
+
+We can use Rhodium in this way to generate multiple analyses, changing individual or multiple components as we go, in a reliable and interpretable way.
+
 ### Code
 Due to the explanations and results, it is easy to lose track of how little code we had to write to generate these analyses, due to the fact that Rhodium automates so much of our evaluation.  [This link](scenario-discovery---script) will take you to a page that contains all of the code we wrote, including the preparatory code in [Setting Up Rhodium](using-rhodium), to generate this analysis.
 
