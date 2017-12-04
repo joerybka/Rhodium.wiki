@@ -5,10 +5,10 @@
 * [Optimizing the Model](optimizing-the-model)
 * [Scenario Discovery](scenario-discovery)
 
-##### Vulnerability Analysis
-* [Vulnerability Analysis](vulnerability-analysis)
+##### Sensitivity Analysis
+* [Sensitivity Analysis](vulnerability-analysis)
 
 ###### Scripts
 * [Optimizing the Model](optimizing-the-model---script)
 * [Scenario Discovery](scenario-discovery---script)
-* [Vulnerability Analysis](vulnerability-analysis---script)
+* [Sensitivity Analysis](vulnerability-analysis---script)
