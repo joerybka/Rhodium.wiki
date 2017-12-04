@@ -6,9 +6,9 @@
 * [Scenario Discovery](scenario-discovery)
 
 ##### Sensitivity Analysis
-* [Sensitivity Analysis](vulnerability-analysis)
+* [Sensitivity Analysis](sensitivity-analysis)
 
 ###### Scripts
 * [Optimizing the Model](optimizing-the-model---script)
 * [Scenario Discovery](scenario-discovery---script)
-* [Sensitivity Analysis](vulnerability-analysis---script)
+* [Sensitivity Analysis](sensitivity-analysis---script)
