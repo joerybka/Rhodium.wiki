@@ -1,4 +1,4 @@
-Full code to regenerate [Vulnerability Analysis](vulnerability-analysis) (includes [Using Rhodium](using-rhodium)):
+Full code to regenerate [Sensitivity Analysis](sensitivity-analysis) (includes [Using Rhodium](using-rhodium)):
 
 ```python
 from rhodium import *
