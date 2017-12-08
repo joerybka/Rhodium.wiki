@@ -1,16 +1,16 @@
 In this section, we will use the model that we defined in [Setting Up Rhodium](using-rhodium).
 
-In Scenario Discovery, we will define a policy that we want to test, identify factors in our model that are uncertain as to their value, generate different States of the World (SOWs) for these uncertainties, and then evaluate our model against these states.
+In Scenario Discovery, we will define a policy that we want to test, identify factors in our model that are [uncertain](https://www.rand.org/methods/rdmlab/glossary.html#uncertainty-) as to their value, generate different [States of the World](https://www.rand.org/methods/rdmlab/glossary.html#future-or-plausible-future-fut-) (SOWs) for these uncertainties, and then evaluate our model against these states.
 
 ### Defining Policy
-Defining a policy is as simple as creating a dataset of values for our model to reference.  In our example, we will define a policy where we allow a yearly pollution level of 0.02:
+Defining a [policy](https://www.rand.org/methods/rdmlab/glossary.html#strategy-) is as simple as creating a dataset of values for our model to reference.  In our example, we will define a policy where we allow a yearly pollution level of 0.02:
 
 ```python
 # 0.02 is repeated 100 times
 fixed_policy = { pollution_limit: [0.02, 0.02, 0.02, ...] }
 ```
 
-Above, we created a dictionary with the key ```pollution_limit``` and assigned that key's value to be a 100-element array, where each element contains the value 0.02.
+Above, we created a [dictionary](https://en.wikibooks.org/wiki/Python_Programming/Dictionaries) with the key ```pollution_limit``` and assigned that key's value to be a 100-element array, where each element contains the value 0.02.
 
 A more concise way to write this in Python would be the following:
 ```python
@@ -50,7 +50,7 @@ lake_model.uncertainties = [
 
 Above, we defined 5 uncertain ```Parameter```s in the model (```b```, ```q```, ```mean```, ```stdev```, and ```delta```) telling Rhodium the minimum value and the maximum value for the uncertainty; for ```b```, the minimum is ```0.1``` and the maximum is ```0.45```.
 
-Using these uncertainties, we can tell Rhodium to construct many possible SOWs, each representing some combination of the uncertainty ```Parameter```s.  The following line will generate 1000 SOWs using Latin Hypercube Sampling:
+Using these uncertainties, we can tell Rhodium to construct many possible SOWs, each representing some combination of the uncertainty ```Parameter```s.  The following line will generate 1000 SOWs using [Latin Hypercube Sampling](https://en.wikipedia.org/wiki/Latin_hypercube_sampling):
 
 ```python
 SOWs = sample_lhs(lake_model, 1000)
@@ -79,10 +79,10 @@ result_classification = uncertainty_results.apply("'Reliable' if reliability > 0
 
 The statement above loops over each state, tests to see if the ```reliability``` ```Response``` is greater than 0.9 and evaluates it as "Reliable" if it is above the threshold, and "Unreliable" if it is not.  We will then have two data sets:
 1. ```uncertainty_results```, a structure which contains the input and output values for each SOW we evaluated.
-2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty.
+2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty result.
 
 #### Trade-off Analysis - PRIM
-One method that we use in RDM to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
+One method that we use in RDM to identify the key uncertainties that cause an SOW to fall within either class is the [Patient Rule Induction Method](http://www.primsrc.com/) (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable" SOWs).  We refer to these restrictions as a "box".  
 
 In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have (```uncertainty_results```), their classification (```result_classification```), and which inputs we want to analyze (```b```, ```q```, ```mean```, ```stdev```, and ```delta```):
 ```python
@@ -91,7 +91,7 @@ p = Prim(uncertainty_results, result_classification, include=["b", "q", "mean", 
 
 Due to the fact that our classification was categorical, or text-based, we also had to identify our cases of interest (```coi```) so that ```Prim``` can properly calculate the density (defined below).
 
-To find and display our first box, we can run the following code to generate a peeling trajectory graph:
+To find and display our first box, we can run the following code to generate a [peeling trajectory](https://www.sciencedirect.com/science/article/pii/S0040162516301238#p0040) graph:
 ```python
 box = p.find_box()
 figure = box.show_tradeoff()
@@ -123,7 +123,7 @@ Box 3 [Peeling Trajectory 1]
 ```
 
 #### Trade-off Analysis - CART
-An alternate method to PRIM is Classification and Regression Trees (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can form disjoint partitions of the dataset.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
+An alternate method to PRIM is [Classification and Regression Trees](http://www.stat.wisc.edu/~loh/treeprogs/guide/wires11.pdf) (CART).  Unlike PRIM, which produces a single box containing the cases of interest, CART can form disjoint partitions of the dataset.  As such, it tends to offer better classification rates at the expense of interpretability, since the partitions can become complex and difficult to trace.
 
 NOTE: This method requires that the computer on which you are running your analysis has [GraphViz](http://www.graphviz.org/) installed.
 
