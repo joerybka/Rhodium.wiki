@@ -82,7 +82,7 @@ The statement above loops over each state, tests to see if the ```reliability```
 2. ```result_classification```, an array which contains an evaluation for each state of whether or not it is reliable, the index corresponding numerically to each uncertainty.
 
 #### Trade-off Analysis - PRIM
-One method that we use in Rhodium to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
+One method that we use in RDM to identify the key uncertainties that cause an SOW to fall within either class is the Patient Rule Induction Method (PRIM).  PRIM works by restricting the range of each uncertainty that contains the SOWs of interest (in this case, "Reliable").  We refer to these restrictions as a "box".  
 
 In order to create the visualizations that we want, we need to tell our implementation of PRIM about the results we have (```uncertainty_results```), their classification (```result_classification```), and which inputs we want to analyze (```b```, ```q```, ```mean```, ```stdev```, and ```delta```):
 ```python
