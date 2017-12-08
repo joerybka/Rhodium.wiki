@@ -1,9 +1,9 @@
 In this page, we will be using the model that we defined in [Setting Up Rhodium](setting-up-rhodium) to test which of the parameters in the model are the most sensitive.
 
-We will define the uncertainties in the model, and then demonstrate a few of the visualizations that we can generate to aid us in understanding the sensitivities of the model.
+We will define the [uncertainties](https://www.rand.org/methods/rdmlab/glossary.html#uncertainty-) in the model, and then demonstrate a few of the visualizations that we can generate to aid us in understanding the sensitivities of the model.
 
 ### Defining Policy
-For our sensitivity analysis, we are going to define a set policy allowing 0.02 units of pollution to enter our lake every year for 100 years, similar to our analysis in [Scenario Discovery](scenario-discovery).
+For our sensitivity analysis, we are going to define a set [policy](https://www.rand.org/methods/rdmlab/glossary.html#strategy-) allowing 0.02 units of pollution to enter our lake every year for 100 years, similar to our analysis in [Scenario Discovery](scenario-discovery).
 
 Defining a policy is as simple as creating a dataset of values for our model to reference.  In our example, we will define a policy where we allow a yearly pollution level of 0.02:
 
@@ -12,7 +12,7 @@ Defining a policy is as simple as creating a dataset of values for our model to 
 fixed_policy = { pollution_limit: [0.02, 0.02, 0.02, ...] }
 ```
 
-Above, we created a dictionary with the key ```pollution_limit``` and assigned that key's value to be a 100-element array, where each element contains the value 0.02.
+Above, we created a [dictionary](https://en.wikibooks.org/wiki/Python_Programming/Dictionaries) with the key ```pollution_limit``` and assigned that key's value to be a 100-element array, where each element contains the value 0.02.
 
 A more concise way to write this in Python would be the following:
 ```python
@@ -40,12 +40,12 @@ We have told the Rhodium model that we want it to uniformly distribute the value
 
 #### Sampling
 To do sampling for sensitivity, Rhodium offers the following methods:
-* Sobol
-* Morris
-* FAST
-* Fast Fourier
-* DGSM
-* Delta
+* Sobol ([Sobol 2001](http://www.sciencedirect.com/science/article/pii/S0378475400002706), [Saltelli 2002](http://www.sciencedirect.com/science/article/pii/S0010465502002801), [Saltelli et al. 2010](http://www.sciencedirect.com/science/article/pii/S0010465509003087))
+* Morris ([Morris 1991](http://www.tandfonline.com/doi/abs/10.1080/00401706.1991.10484804), [Campolongo et al. 2007](http://www.sciencedirect.com/science/article/pii/S1364815206002805))
+* FAST ([Cukier et al. 1973](http://scitation.aip.org/content/aip/journal/jcp/59/8/10.1063/1.1680571), [Saltelli et al. 1999](http://amstat.tandfonline.com/doi/abs/10.1080/00401706.1999.10485594))
+* FFSA ([Saltelli et al. 2008](http://www.wiley.com/WileyCDA/WileyTitle/productCd-0470059974.html))
+* DGSM ([Sobol and Kucherenko 2009](http://www.sciencedirect.com/science/article/pii/S0378475409000354))
+* Delta ([Borgonovo 2007](http://www.sciencedirect.com/science/article/pii/S0951832006000883), [Plischke et al. 2013](http://www.sciencedirect.com/science/article/pii/S0377221712008995))
 
 In order to perform this analysis, we will need to tell Rhodium's ```sa``` function:
 * Which model we want to sample that has uncertainties defined (```lake_model```)
@@ -134,7 +134,7 @@ Second order sensitivity indices (confidence interval):
     stdev - delta: -0.000148 (+0.000728)
 ```
 
-We can also visualize these results as a bar chart with confidence intervals by running the following on the Sobol Method result using dot notation:
+We can also visualize these results as a bar chart with [confidence intervals](https://en.wikipedia.org/wiki/Confidence_interval) by running the following on the Sobol Method result using dot notation:
 ```python
 fig = sobol_result.plot()
 ```
