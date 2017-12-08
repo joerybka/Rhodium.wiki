@@ -4,10 +4,10 @@ Rhodium is able to use any of the optimization algorithms that are available in 
 
 https://github.com/RANDCorporation/Platypus
 
-For the examples below, we will be using NSGA-II.
+For the examples below, we will be using [NSGA-II](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=996017).
 
 #### Defining Levers
-When using the model for analysis, we must tell Rhodium which parameters are the Levers that we are interested in to make our policy.  Our model is designed such that the only policy that we can make is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
+When using the model for analysis, we must tell Rhodium which parameters are the [Levers](https://www.rand.org/methods/rdmlab/glossary.html#lever-or-decision-lever-) that we are interested in to make our policy.  Our model is designed such that the only policy that we can make is the yearly limit on pollution for the next 100 years.  Inside of the model, ```pollution_limit``` is defined as an array of decimal numbers for the amount of pollution that we allow to be released into the lake each year.  In Rhodium, we define the model as having one Lever that passes 100 values to our model between 0.0 and 0.1 for every evaluation that we perform:
 
 ```python
 lake_model.levers = [RealLever("pollution_limit", 0.0, 0.1, length=100)]
@@ -22,7 +22,7 @@ Next, we use the ```optimize``` function to run the model to try to find optimal
 optimal_policies = optimize(lake_model, "NSGAII", 1000)
 ```
 
-The above statement will run the NSGA-II algorithm over the model 1000 times in an attempt to find an optimal solution for the inputs and outputs.  It will return all of the optimal policies that it can find for the model, minimizing and maximizing ```Response``` outputs as set during the definition of the Rhodium model.  The optimization algorithm iteratively adjusts the Levers that are defined, looking for optimal policies.  If more than one ```Response``` is defined, then there will typically be many Pareto optimal combinations.  None of these optimal policies is better or worse than another optimal policy; they represent a trade-off between the outputs that we defined, performing well in some outputs while performing worse in others.  
+The above statement will run the NSGA-II algorithm over the model 1000 times in an attempt to find an optimal solution for the inputs and outputs.  It will return all of the optimal policies that it can find for the model, minimizing and maximizing ```Response``` outputs as set during the definition of the Rhodium model.  The optimization algorithm iteratively adjusts the Levers that are defined, looking for optimal policies.  If more than one ```Response``` is defined, then there will typically be many [Pareto optimal](https://en.wikipedia.org/wiki/Pareto_efficiency) combinations.  None of these optimal policies is better or worse than another optimal policy; they represent a trade-off between the outputs that we defined, performing well in some outputs while performing worse in others.  
 
 A sample row from the data set returned by the optimize function is:
 
