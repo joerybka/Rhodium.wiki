@@ -2,7 +2,7 @@ In this section, we will use the model that we defined in [Setting Up Rhodium](u
 
 In Scenario Discovery, we will define a policy that we want to test, identify factors in our model that are uncertain as to their value, generate different States of the World (SOWs) for these uncertainties, and then evaluate our model against these states.
 
-#### Defining Policy
+### Defining Policy
 Defining a policy is as simple as creating a dataset of values for our model to reference.  In our example, we will define a policy where we allow a yearly pollution level of 0.02:
 
 ```python
@@ -29,7 +29,7 @@ multi_static_policy = {
 }
 ```
 
-#### Uncertainties
+### Defining Uncertainties
 It is possible to evaluate the model with a fixed policy, as defined above, with the following statement:
 ```python
 fixed_result = evaluate(lake_model, fixed_policy)
