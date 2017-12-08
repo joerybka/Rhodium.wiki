@@ -4,14 +4,12 @@ The document below details how to use Rhodium to implement RDM methodologies.  Y
 
 Before we start using Rhodium, we must construct a model for the policy that we are trying to evaluate.  We may define this model in any computer language with which Python can interface; these include C, FORTRAN, R, Stata, and Python itself.  Further pages will show how we then annotate the inputs and outputs of this model in Python, and use Rhodium to perform the RDM methodologies against it.
 
-For the examples in this wiki, we will use the Lake Problem, please click the following link for more information on the Lake Problem:
-
-https://github.com/OpenMORDM/OpenMORDM/wiki/Defining%20a%20Model#the-model
+For the examples in this wiki, we will use the [Lake Problem](https://github.com/OpenMORDM/OpenMORDM/wiki/Defining%20a%20Model#the-model).
 
 For the remainder of this wiki, we will assume that we have created a model in Python named ```lake_problem``` ([source](model-function)) with the following inputs and outputs:
 
 #### Inputs
-* ```pollution_limit``` - Lever for applying the policy that we want to test
+* ```pollution_limit``` - [Lever](https://www.rand.org/methods/rdmlab/glossary.html#xlrm-) for applying the policy that we want to test
 * ```b``` - decay rate for P in the lake
 * ```q``` - recycling exponent
 * ```mean``` - mean of natural inflows
